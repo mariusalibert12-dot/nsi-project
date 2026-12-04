@@ -8,3 +8,4 @@
 - [ ] Ajouter un système de score et de points de vie
 - [ ] Intégrer les sons et les musiques d'arrière-plan
 - [ ] Faire la phase de test et corriger les bugs
+- [ ] Faire la phase de test et corriger les bugs
