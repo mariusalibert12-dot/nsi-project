@@ -1,9 +1,9 @@
 # nsi-project
 # 🎮 Nom de notre Jeu 
 
-pour pouvoir que ca marche mettre vscode avec pytthon  3.13.17 et executer cette commande :
-python -m pip install --upgrade pip setuptools wheel
-python -m pip install pygame
+#pour pouvoir que ca marche mettre vscode avec pytthon  3.13.17 et executer cette commande :
+
+#python -m pip install -r requirements.txt
 
 ## 📋 Cahier des charges / To-Do List
 - [x] Créer le dépôt GitHub du projet
