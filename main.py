@@ -16,7 +16,7 @@ while en_cours:
     for evenement in pygame.event.get():
         if evenement.type == pygame.QUIT:
             en_cours = False
-tt
+
     fenetre.fill(blanc)
     pygame.display.flip()
     horloge.tick(60)
