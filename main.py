@@ -3,7 +3,7 @@ import pygame
 
 pygame.init()
 
-largeur = 800
+largeur = 801
 hauteur = 600
 fenetre = pygame.display.set_mode((largeur, hauteur))
 pygame.display.set_caption("Fenetre Pygame")
