@@ -80,6 +80,3 @@ class Game:
 # Point de départ du programme : initialisation Pygame, création de Game,
 # exécution jusqu'à la fermeture de la fenêtre, puis libération des ressources.
 pygame.init()
-game = Game()
-game.run()
-pygame.quit()
