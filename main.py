@@ -22,3 +22,5 @@ while en_cours:
     horloge.tick(60)
 
 pygame.quit()
+def marius():
+    print("marius je t'aime")
