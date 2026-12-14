@@ -1,0 +1,36 @@
+{
+    "activeFile": "map.tmx",
+    "expandedProjectPaths": [
+    ],
+    "fileStates": {
+        "colore.tsx": {
+            "scaleInDock": 0.5,
+            "scaleInEditor": 1
+        },
+        "map.tmx": {
+            "scale": 0.33,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 8850,
+                "y": 7854.545454545454
+            }
+        },
+        "map.tmx#colore": {
+            "scaleInDock": 0.33
+        }
+    },
+    "last.imagePath": "C:/Users/mariu/OneDrive/lycee/projett nsi/nsi-project/assetts/map",
+    "map.height": 300,
+    "map.lastUsedFormat": "tmx",
+    "map.width": 1000,
+    "openFiles": [
+        "colore.tsx",
+        "map.tmx"
+    ],
+    "project": "sans titre.tiled-project",
+    "recentFiles": [
+        "colore.tsx",
+        "map.tmx"
+    ],
+    "tileset.lastUsedFormat": "tsx"
+}
