@@ -13,6 +13,8 @@ class Game:
         self.running = True
         self.bg_color = (255, 255, 255) 
         self.map = Map(self.width, self.height)
+        self.camera_x = 0
+        self.camera_y = 0
 
     def handle_events(self) -> None:
         for event in pygame.event.get():
@@ -25,13 +27,18 @@ class Game:
 
     def draw(self) -> None:
         self.screen.fill(self.bg_color)
-        # Mets ici tes éléments à afficher (sprites, textes, formes)
+        self.map.render_map(self.screen, self.camera_x, self.camera_y)
         pygame.display.flip()
 
     def run(self, fps: int = 60) -> None:
         self.map.load_map()  # Charge la carte au démarrage du jeu
         self.map.get_all_interaction_objects()  # Récupère tous les objets d'interaction de la carte
-        self.map.render_map()  # Rendu initial de la carte
+        # Recherche le point de départ placé dans la carte Tiled.
+        spawn = self.map.get_object_by_name("spawn")
+        # Centre la caméra sur le point de départ si celui-ci existe.
+        if spawn is not None:
+            self.camera_x = int(spawn.x - self.width / 2)
+            self.camera_y = int(spawn.y - self.height / 2)
         while self.running:
             dt = self.clock.tick(fps) / 1000.0  # Temps écoulé en secondes
             self.handle_events()
