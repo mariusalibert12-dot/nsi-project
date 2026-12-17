@@ -30,7 +30,7 @@ if col_haut == False:
     if jump == False:
         if touches[pygame.K_ESCAPE]:
             for i in range(15):
-                player.y += 500
+                player.y += 75
                 vit_haut=1
                 jump = True
         else:

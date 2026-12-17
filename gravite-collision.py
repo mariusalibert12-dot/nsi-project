@@ -46,7 +46,7 @@ class Collision:
     
 
 
-class Gravité:
+class Gravité(self):
     if jump == False:
         if fall == True:
             self.y -= 50
