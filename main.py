@@ -9,7 +9,7 @@ class Game:
         self.width = 800
         self.height = 600
         self.screen = pygame.display.set_mode((self.width, self.height))
-        pygame.display.set_caption("Fenêtre Blanche")
+        pygame.display.set_caption("Feenêtre Blanche")
         self.clock = pygame.time.Clock()
         self.running = True
         self.bg_color = (255, 255, 255) 
