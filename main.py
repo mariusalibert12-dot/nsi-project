@@ -1,68 +1,72 @@
 import sys
 import pygame
+from collision import Collision
 from map import Map
 from player import Player
 
+
 class Game:
-    def __init__(self) -> None:
+    """Lance le jeu et gère la boucle principale."""
+
+    def __init__(self):
         pygame.init()
         self.width = 800
         self.height = 600
+        # Création de la fenêtre
         self.screen = pygame.display.set_mode((self.width, self.height))
-        pygame.display.set_caption("Feenêtre Blanche")
+        # Horloge pour bloquer le jeu à 60 images par seconde
         self.clock = pygame.time.Clock()
         self.running = True
-        self.bg_color = (255, 255, 255) 
+
         self.map = Map(self.width, self.height)
-        self.player = Player(self.width / 2, self.height / 2)
+        self.player = Player(100, 100)
+        self.collision = None
+        # Position de la caméra
         self.camera_x = 0
         self.camera_y = 0
 
-    def handle_events(self) -> None:
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                self.running = False
+    def update(self):
+        """Met à jour le joueur et la caméra."""
+        self.player.update(self.collision)
+        # Centre la caméra sur le joueur
+        self.camera_x = self.player.rect.centerx - self.width // 2
+        self.camera_y = self.player.rect.centery - self.height // 2
 
-    def update(self, dt: float) -> None:
-        if self.map.tmx_data is None:
-            return
-
-        map_width = self.map.tmx_data.width * self.map.tmx_data.tilewidth
-        map_height = self.map.tmx_data.height * self.map.tmx_data.tileheight
-        self.player.update(dt, map_width, map_height)
-        self.camera_x = max(
-            0, min(self.player.rect.centerx - self.width // 2, map_width - self.width)
-        )
-        self.camera_y = max(
-            0, min(self.player.rect.centery - self.height // 2, map_height - self.height)
-        )
-
-    def draw(self) -> None:
-        self.screen.fill(self.bg_color)
+    def draw(self):
+        """Dessine le fond, la carte puis le joueur."""
+        self.screen.fill((135, 206, 235))  # Fond bleu ciel
         self.map.render_map(self.screen, self.camera_x, self.camera_y)
         self.player.draw(self.screen, self.camera_x, self.camera_y)
-        pygame.display.flip()
+        pygame.display.flip()  # Met à jour l'affichage de la fenêtre
 
-    def run(self, fps: int = 60) -> None:
-        self.map.load_map()  # Charge la carte au démarrage du jeu
-        self.map.get_all_interaction_objects()  # Récupère tous les objets d'interaction de la carte
-        # Recherche le point de départ placé dans la carte Tiled.
+    def run(self):
+        """Boucle principale du jeu."""
+        self.map.load_map()  # Charge la carte Tiled
+        self.map.get_all_interaction_objects()  # Récupère les objets de la carte
+
+        # Prépare les collisions à partir du calque "Sol"
+        if self.map.tmx_data:
+            self.collision = Collision(self.map.tmx_data, "sol")
+
+        # Place le joueur au point "spawn" s'il existe dans Tiled
         spawn = self.map.get_object_by_name("spawn")
-        # Centre la caméra sur le point de départ si celui-ci existe.
-        if spawn is not None:
+        if spawn:
             self.player.set_position(spawn.x, spawn.y)
-            self.camera_x = int(spawn.x - self.width / 2)
-            self.camera_y = int(spawn.y - self.height / 2)
-        while self.running:
-            dt = self.clock.tick(fps) / 1000.0  # Temps écoulé en secondes
-            self.handle_events()
-            self.update(dt)
-            self.draw()
 
+        while self.running:
+            # Gère les événements (ex : clic sur la croix pour fermer)
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    self.running = False
+
+            self.update()
+            self.draw()
+            self.clock.tick(60)  # 60 FPS max
+
+        # Ferme proprement Pygame et le programme
         pygame.quit()
         sys.exit()
 
 
 if __name__ == "__main__":
-    game = Game()
-    game.run()
+    Game().run()
