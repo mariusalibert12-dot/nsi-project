@@ -13,9 +13,9 @@ class Player:
         self.image = pygame.Surface((32, 48))
         self.image.fill((0, 120, 255))
 
-        self.vitesse_x = 10.0
+        self.vitesse_x = 5.0
         self.vitesse_y = 0.0
-        self.gravite = 1.2
+        self.gravite = 0.8
         self.force_saut = -14.0
         self.sur_sol = False
 
