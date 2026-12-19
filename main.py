@@ -24,6 +24,8 @@ class Game:
         # Position de la caméra
         self.camera_x = 0
         self.camera_y = 0
+        self.background = pygame.image.load("space_background.png").convert()
+        self.background = pygame.transform.scale(self.background, (self.width, self.height))
 
     def update(self):
         """Met à jour le joueur et la caméra."""
@@ -34,7 +36,7 @@ class Game:
 
     def draw(self):
         """Dessine le fond, la carte puis le joueur."""
-        self.screen.fill((135, 206, 235))  # Fond bleu ciel
+        self.screen.blit(self.background, (0, 0)) 
         self.map.render_map(self.screen, self.camera_x, self.camera_y)
         self.player.draw(self.screen, self.camera_x, self.camera_y)
         pygame.display.flip()  # Met à jour l'affichage de la fenêtre
@@ -62,7 +64,7 @@ class Game:
             self.update()
             self.draw()
             self.clock.tick(60)  # 60 FPS max
-            print(int(self.clock.get_fps()))
+            print(f"{int(self.clock.get_fps())} fps")  # Affiche le nombre d'images par seconde dans la console
 
         # Ferme proprement Pygame et le programme
         pygame.quit()

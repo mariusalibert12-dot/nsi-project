@@ -8,11 +8,10 @@ class Player:
     def __init__(self, x: float, y: float):
         self.pos_x = float(x)
         self.pos_y = float(y)
-        self.rect = pygame.Rect(int(self.pos_x), int(self.pos_y), 32, 48)
+        self.rect = pygame.Rect(int(self.pos_x), int(self.pos_y), 64, 128)  # Taille du joueur
 
-        self.image = pygame.Surface((32, 48))
-        self.image.fill((0, 120, 255))
-
+        self.image = pygame.image.load("player_test.png").convert_alpha()
+        self.image = pygame.transform.scale(self.image, (self.rect.width, self.rect.height))
         self.vitesse_x = 5.0
         self.vitesse_y = 0.0
         self.gravite = 0.8

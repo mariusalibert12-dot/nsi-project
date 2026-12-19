@@ -14,22 +14,19 @@ class Map:
         self.tmx_data: pytmx.TiledMap | None = None
 
     def load_map(self) -> None:
-            # Construit le chemin vers map.tmx depuis l'emplacement du fichier map.py.
-            map_path = Path(__file__).resolve().parent / "assetts" / "map" / "map.tmx"
-            # Charge la carte et ses ressources avec Pygame.
-            self.tmx_data = load_pygame(str(map_path))
-            self.all_objects = []
+        map_path = Path(__file__).resolve().parent / "assetts" / "map" / "map.tmx"
+        self.tmx_data = load_pygame(str(map_path))
+        self.all_objects = []
 
-            # Convertit chaque image de tuile une seule fois pour accélérer l'affichage.
-            if pygame.display.get_surface() is not None:
-                for gid, surf in enumerate(self.tmx_data.images):
-                    if isinstance(surf, pygame.Surface):
-                        self.tmx_data.images[gid] = surf.convert_alpha()
+        # Convertit chaque image de tuile une seule fois pour accélérer les blits
+        if pygame.display.get_surface() is not None:
+            for gid, surf in enumerate(self.tmx_data.images):
+                if isinstance(surf, pygame.Surface):
+                    self.tmx_data.images[gid] = surf.convert_alpha()
 
-            # Parcourt les calques pour récupérer les groupes d'objets Tiled.
-            for layer in self.tmx_data.layers:
-                if isinstance(layer, pytmx.TiledObjectGroup):
-                    self.all_objects.extend(layer)
+        for layer in self.tmx_data.layers:
+            if isinstance(layer, pytmx.TiledObjectGroup):
+                self.all_objects.extend(layer)
 
     def render_map(self, screen: pygame.Surface, camera_x: float = 0, camera_y: float = 0) -> None:
         if self.tmx_data is None:
@@ -46,15 +43,21 @@ class Map:
         row_start = max(0, cam_y // th)
         row_end = min(self.tmx_data.height, (cam_y + self.height) // th + 2)
 
+        blit = screen.blit
+        images = self.tmx_data.images
+
         for layer in self.tmx_data.visible_layers:
             if isinstance(layer, pytmx.TiledTileLayer):
+                data = layer.data
                 for y in range(row_start, row_end):
+                    row = data[y]
+                    dest_y = y * th - cam_y
                     for x in range(col_start, col_end):
-                        gid = layer.data[y][x]
-                        if gid:
-                            tile = self.tmx_data.get_tile_image_by_gid(gid)
+                        gid = row[x]
+                        if gid and gid < len(images):
+                            tile = images[gid]
                             if tile is not None:
-                                screen.blit(tile, (x * tw - cam_x, y * th - cam_y))
+                                blit(tile, (x * tw - cam_x, dest_y))
 
     def get_all_interaction_objects(self) -> list:
         return self.all_objects
