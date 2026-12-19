@@ -48,7 +48,7 @@ class Player:
             self.rect.y += 1
 
         # 2. Saut si posé au sol
-        if self.sur_sol and (touches[pygame.K_SPACE] or touches[pygame.K_z]):
+        if self.sur_sol and (touches[pygame.K_SPACE] or touches[pygame.K_z] or touches[pygame.K_UP]):
             self.vitesse_y = self.force_saut
             self.sur_sol = False
 
