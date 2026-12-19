@@ -9,7 +9,7 @@
         },
         "map.tmx": {
             "scale": 0.33,
-            "selectedLayer": 0,
+            "selectedLayer": 1,
             "viewCenter": {
                 "x": 8850,
                 "y": 7854.545454545454
