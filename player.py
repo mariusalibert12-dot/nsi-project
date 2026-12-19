@@ -59,9 +59,9 @@ class Player:
         self.rect.y = int(round(self.pos_y))
         self.sur_sol = False
 
-        # 4. Collision avec le sol ou le plafond
+# 4. Collision avec le sol ou le plafond
         if collision and collision.touche_solide(self.rect):
-            for tuile in collision.get_tuiles_proches(self.rect):
+            for tuile, _mask_tuile in collision.get_tuiles_proches(self.rect):
                 if self.rect.colliderect(tuile):
                     if self.vitesse_y > 0:
                         self.rect.bottom = tuile.top

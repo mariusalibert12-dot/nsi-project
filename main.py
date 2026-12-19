@@ -62,6 +62,7 @@ class Game:
             self.update()
             self.draw()
             self.clock.tick(60)  # 60 FPS max
+            print(int(self.clock.get_fps()))
 
         # Ferme proprement Pygame et le programme
         pygame.quit()
